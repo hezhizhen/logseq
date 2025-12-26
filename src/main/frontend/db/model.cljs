@@ -1225,6 +1225,17 @@
           :entities
           (remove (fn [block] (= page-id (:db/id (:block/page block)))))))))))
 
+(defn- get-earliest-date
+  "Get the earliest date from block's scheduled or deadline"
+  [block]
+  (let [scheduled (:block/scheduled block)
+        deadline (:block/deadline block)]
+    (cond
+      (and scheduled deadline) (min scheduled deadline)
+      scheduled scheduled
+      deadline deadline
+      :else Integer/MAX_VALUE)))
+
 (defn get-date-scheduled-or-deadlines
   [journal-title]
   (when-let [date (date/journal-title->int journal-title)]
@@ -1251,7 +1262,7 @@
                       block-attrs)
              react
              (sort-by-left-recursive)
-             db-utils/group-by-page)))))
+             (sort-by get-earliest-date))))))
 
 (defn- pattern [name]
   (re-pattern (str "(?i)(^|[^\\[#0-9a-zA-Z]|((^|[^\\[])\\[))"

@@ -27,7 +27,7 @@
         (let [ref-hiccup (block/->hiccup scheduled-or-deadlines
                                          {:id (str page-name "-agenda")
                                           :ref? true
-                                          :group-by-page? true
+                                          :group-by-page? false
                                           :editor-box editor/box}
                                          {})]
           (content/content page-name {:hiccup ref-hiccup}))]
